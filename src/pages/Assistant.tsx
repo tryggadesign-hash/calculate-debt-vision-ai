@@ -13,7 +13,7 @@ interface Message {
   timestamp: Date;
 }
 
-const initialMessages = [
+const initialMessages: Message[] = [
   {
     id: 1,
     type: 'assistant',

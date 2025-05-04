@@ -2,9 +2,9 @@
 import React from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Bell, Calendar } from 'lucide-react';
+import { Calendar } from 'lucide-react';
 
-interface DebtCardProps {
+export interface DebtCardProps {
   creditor: string;
   amount: number;
   dueDate: string;

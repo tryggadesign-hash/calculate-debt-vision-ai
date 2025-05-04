@@ -8,13 +8,13 @@ import { Search } from 'lucide-react';
 
 // Mock data
 const mockDebts = [
-  { id: 1, creditor: 'City Electricity', amount: 142.50, dueDate: '2025-05-10', status: 'pending', reference: 'EL-2023-5698' },
-  { id: 2, creditor: 'Student Loan Service', amount: 320.75, dueDate: '2025-05-15', status: 'pending', reference: 'SL-458721' },
-  { id: 3, creditor: 'Credit Card Company', amount: 950.00, dueDate: '2025-05-22', status: 'pending', reference: 'CC-789456' },
-  { id: 4, creditor: 'Water Utility', amount: 78.25, dueDate: '2025-04-28', status: 'overdue', reference: 'WU-123789' },
-  { id: 5, creditor: 'Internet Provider', amount: 59.99, dueDate: '2025-04-30', status: 'overdue', reference: 'IP-654321' },
-  { id: 6, creditor: 'Car Loan', amount: 385.50, dueDate: '2025-04-15', status: 'paid', reference: 'CL-987654' },
-  { id: 7, creditor: 'Phone Bill', amount: 85.00, dueDate: '2025-04-10', status: 'paid', reference: 'PB-456123' }
+  { id: 1, creditor: 'City Electricity', amount: 142.50, dueDate: '2025-05-10', status: 'pending' as const, reference: 'EL-2023-5698' },
+  { id: 2, creditor: 'Student Loan Service', amount: 320.75, dueDate: '2025-05-15', status: 'pending' as const, reference: 'SL-458721' },
+  { id: 3, creditor: 'Credit Card Company', amount: 950.00, dueDate: '2025-05-22', status: 'pending' as const, reference: 'CC-789456' },
+  { id: 4, creditor: 'Water Utility', amount: 78.25, dueDate: '2025-04-28', status: 'overdue' as const, reference: 'WU-123789' },
+  { id: 5, creditor: 'Internet Provider', amount: 59.99, dueDate: '2025-04-30', status: 'overdue' as const, reference: 'IP-654321' },
+  { id: 6, creditor: 'Car Loan', amount: 385.50, dueDate: '2025-04-15', status: 'paid' as const, reference: 'CL-987654' },
+  { id: 7, creditor: 'Phone Bill', amount: 85.00, dueDate: '2025-04-10', status: 'paid' as const, reference: 'PB-456123' }
 ];
 
 const Debts = () => {

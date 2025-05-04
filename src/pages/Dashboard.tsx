@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,8 +14,8 @@ const mockSummary = {
 };
 
 const mockDueSoon = [
-  { id: 1, creditor: 'City Electricity', amount: 142.50, dueDate: '2025-05-10', status: 'pending', reference: 'EL-2023-5698' },
-  { id: 2, creditor: 'Student Loan Service', amount: 320.75, dueDate: '2025-05-15', status: 'pending', reference: 'SL-458721' },
+  { id: 1, creditor: 'City Electricity', amount: 142.50, dueDate: '2025-05-10', status: 'pending' as const, reference: 'EL-2023-5698' },
+  { id: 2, creditor: 'Student Loan Service', amount: 320.75, dueDate: '2025-05-15', status: 'pending' as const, reference: 'SL-458721' },
 ];
 
 const pieData = [
