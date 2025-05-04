@@ -1,17 +1,8 @@
 
 import React, { useState } from 'react';
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Send } from 'lucide-react';
-
-interface Message {
-  id: number;
-  type: 'user' | 'assistant';
-  text: string;
-  timestamp: Date;
-}
+import SuggestedTopics from '@/components/assistant/SuggestedTopics';
+import ChatWindow from '@/components/assistant/ChatWindow';
+import { Message } from '@/types/assistant';
 
 const initialMessages: Message[] = [
   {
@@ -24,10 +15,9 @@ const initialMessages: Message[] = [
 
 const Assistant = () => {
   const [messages, setMessages] = useState<Message[]>(initialMessages);
-  const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   
-  const handleSendMessage = () => {
+  const handleSendMessage = (inputMessage: string) => {
     if (!inputMessage.trim()) return;
     
     // Add user message
@@ -39,7 +29,6 @@ const Assistant = () => {
     };
     
     setMessages(prev => [...prev, newUserMessage]);
-    setInputMessage('');
     setIsLoading(true);
     
     // Simulate AI response
@@ -75,10 +64,8 @@ const Assistant = () => {
     }, 1000);
   };
   
-  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      handleSendMessage();
-    }
+  const handleTopicSelect = (topic: string) => {
+    handleSendMessage(topic);
   };
   
   return (
@@ -92,111 +79,15 @@ const Assistant = () => {
       
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         <div className="lg:col-span-1">
-          <Card className="p-4">
-            <h3 className="font-medium text-rogo-text-primary mb-3">Suggested Topics</h3>
-            <div className="space-y-2">
-              <Button 
-                variant="outline" 
-                className="w-full justify-start text-left"
-                onClick={() => setInputMessage("How can I request a payment extension?")}
-              >
-                Request payment extension
-              </Button>
-              <Button 
-                variant="outline" 
-                className="w-full justify-start text-left"
-                onClick={() => setInputMessage("How do I set up installment payments?")}
-              >
-                Set up installment payments
-              </Button>
-              <Button 
-                variant="outline" 
-                className="w-full justify-start text-left"
-                onClick={() => setInputMessage("What are my rights if I receive a collection notice?")}
-              >
-                Rights with collection notices
-              </Button>
-              <Button 
-                variant="outline" 
-                className="w-full justify-start text-left"
-                onClick={() => setInputMessage("How can I prioritize which debts to pay first?")}
-              >
-                Prioritize debt payments
-              </Button>
-              <Button 
-                variant="outline" 
-                className="w-full justify-start text-left"
-                onClick={() => setInputMessage("What happens if I can't pay my debt?")}
-              >
-                Unable to pay debt
-              </Button>
-            </div>
-          </Card>
+          <SuggestedTopics onTopicSelect={handleTopicSelect} />
         </div>
         
         <div className="lg:col-span-3">
-          <Card className="flex flex-col h-[600px]">
-            <div className="px-4 py-3 border-b">
-              <Tabs defaultValue="chat">
-                <TabsList>
-                  <TabsTrigger value="chat">Chat</TabsTrigger>
-                  <TabsTrigger value="documents">Documents</TabsTrigger>
-                </TabsList>
-              </Tabs>
-            </div>
-            
-            <div className="flex-grow overflow-y-auto p-4 space-y-4">
-              {messages.map(message => (
-                <div
-                  key={message.id}
-                  className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div
-                    className={`max-w-[75%] rounded-lg p-3 ${
-                      message.type === 'user'
-                        ? 'bg-rogo-blue text-white'
-                        : 'bg-gray-100 text-rogo-text-primary'
-                    }`}
-                  >
-                    <p>{message.text}</p>
-                    <div className={`text-xs mt-1 ${
-                      message.type === 'user' ? 'text-blue-100' : 'text-gray-500'
-                    }`}>
-                      {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                    </div>
-                  </div>
-                </div>
-              ))}
-              
-              {isLoading && (
-                <div className="flex justify-start">
-                  <div className="bg-gray-100 rounded-lg p-3">
-                    <div className="flex space-x-2">
-                      <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                      <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                      <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: '300ms' }}></div>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-            
-            <div className="border-t p-4">
-              <div className="flex space-x-2">
-                <Input
-                  placeholder="Type your message..."
-                  value={inputMessage}
-                  onChange={(e) => setInputMessage(e.target.value)}
-                  onKeyPress={handleKeyPress}
-                  disabled={isLoading}
-                  className="flex-grow"
-                />
-                <Button onClick={handleSendMessage} disabled={!inputMessage.trim() || isLoading}>
-                  <Send size={18} />
-                </Button>
-              </div>
-            </div>
-          </Card>
+          <ChatWindow 
+            messages={messages}
+            isLoading={isLoading}
+            onSendMessage={handleSendMessage}
+          />
         </div>
       </div>
     </div>
