@@ -10,6 +10,7 @@ import Debts from "./pages/Debts";
 import Assistant from "./pages/Assistant";
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
+import Index from "./pages/Index";
 
 const queryClient = new QueryClient();
 
@@ -20,8 +21,10 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Layout />}>
+          <Route path="/" element={<Index />} />
+          <Route path="/app" element={<Layout />}>
             <Route index element={<Dashboard />} />
+            <Route path="dashboard" element={<Dashboard />} />
             <Route path="debts" element={<Debts />} />
             <Route path="assistant" element={<Assistant />} />
             <Route path="settings" element={<Settings />} />

@@ -13,7 +13,7 @@ const Layout = () => {
       {/* Header */}
       <header className="bg-white border-b border-gray-200 py-4 px-6">
         <div className="container mx-auto flex justify-between items-center">
-          <NavLink to="/" className="flex items-center space-x-2">
+          <NavLink to="/app" className="flex items-center space-x-2">
             <div className="h-8 w-8 rounded-full bg-gradient-to-r from-rogo-blue to-rogo-indigo flex items-center justify-center">
               <span className="text-white font-bold">R</span>
             </div>
@@ -22,7 +22,7 @@ const Layout = () => {
           
           <nav className="hidden md:flex items-center space-x-4">
             <NavLink 
-              to="/" 
+              to="/app/dashboard" 
               className={({ isActive }) => 
                 isActive ? "text-rogo-blue font-medium" : "text-rogo-text-secondary hover:text-rogo-blue"
               }
@@ -31,7 +31,7 @@ const Layout = () => {
               Dashboard
             </NavLink>
             <NavLink 
-              to="/debts" 
+              to="/app/debts" 
               className={({ isActive }) => 
                 isActive ? "text-rogo-blue font-medium" : "text-rogo-text-secondary hover:text-rogo-blue"
               }
@@ -39,7 +39,7 @@ const Layout = () => {
               My Debts
             </NavLink>
             <NavLink 
-              to="/assistant" 
+              to="/app/assistant" 
               className={({ isActive }) => 
                 isActive ? "text-rogo-blue font-medium" : "text-rogo-text-secondary hover:text-rogo-blue"
               }
@@ -69,25 +69,25 @@ const Layout = () => {
         <footer className="bg-white border-t border-gray-200 py-2">
           <div className="container mx-auto">
             <div className="flex justify-around items-center">
-              <NavLink to="/" className={({ isActive }) => `p-2 ${isActive ? 'text-rogo-blue' : 'text-rogo-text-secondary'}`} end>
+              <NavLink to="/app/dashboard" className={({ isActive }) => `p-2 ${isActive ? 'text-rogo-blue' : 'text-rogo-text-secondary'}`} end>
                 <div className="flex flex-col items-center">
                   <FileText size={20} />
                   <span className="text-xs mt-1">Dashboard</span>
                 </div>
               </NavLink>
-              <NavLink to="/debts" className={({ isActive }) => `p-2 ${isActive ? 'text-rogo-blue' : 'text-rogo-text-secondary'}`}>
+              <NavLink to="/app/debts" className={({ isActive }) => `p-2 ${isActive ? 'text-rogo-blue' : 'text-rogo-text-secondary'}`}>
                 <div className="flex flex-col items-center">
                   <FileText size={20} />
                   <span className="text-xs mt-1">Debts</span>
                 </div>
               </NavLink>
-              <NavLink to="/assistant" className={({ isActive }) => `p-2 ${isActive ? 'text-rogo-blue' : 'text-rogo-text-secondary'}`}>
+              <NavLink to="/app/assistant" className={({ isActive }) => `p-2 ${isActive ? 'text-rogo-blue' : 'text-rogo-text-secondary'}`}>
                 <div className="flex flex-col items-center">
                   <MessageCircle size={20} />
                   <span className="text-xs mt-1">Assistant</span>
                 </div>
               </NavLink>
-              <NavLink to="/settings" className={({ isActive }) => `p-2 ${isActive ? 'text-rogo-blue' : 'text-rogo-text-secondary'}`}>
+              <NavLink to="/app/settings" className={({ isActive }) => `p-2 ${isActive ? 'text-rogo-blue' : 'text-rogo-text-secondary'}`}>
                 <div className="flex flex-col items-center">
                   <Settings size={20} />
                   <span className="text-xs mt-1">Settings</span>
