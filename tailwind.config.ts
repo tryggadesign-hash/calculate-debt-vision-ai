@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -61,6 +62,18 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
+				},
+				// Custom RoGo colors
+				rogo: {
+					blue: '#3B82F6',
+					emerald: '#10B981',
+					indigo: '#6366F1',
+					gray: '#F3F4F6',
+					'text-primary': '#1F2937',
+					'text-secondary': '#4B5563',
+					'status-paid': '#10B981',
+					'status-pending': '#F59E0B',
+					'status-overdue': '#EF4444',
 				}
 			},
 			borderRadius: {
@@ -84,12 +97,20 @@ export default {
 					to: {
 						height: '0'
 					}
+				},
+				fadeIn: {
+					'0%': { opacity: '0' },
+					'100%': { opacity: '1' }
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
-			}
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'fade-in': 'fadeIn 0.5s ease-in-out'
+			},
+			fontFamily: {
+				sans: ['Inter', 'sans-serif'],
+			},
 		}
 	},
 	plugins: [require("tailwindcss-animate")],
