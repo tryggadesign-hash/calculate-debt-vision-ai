@@ -17,7 +17,7 @@ const Index = () => {
               <p className="text-xl mb-8">RoGo brings all your debts and collection demands together in one secure place with AI support.</p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button asChild className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-6 text-lg">
-                  <NavLink to="/dashboard">Try Demo</NavLink>
+                  <NavLink to="/app/dashboard">Try Demo</NavLink>
                 </Button>
                 <Button asChild variant="outline" className="border-white text-white hover:bg-blue-700 px-8 py-6 text-lg">
                   <NavLink to="#">Learn More</NavLink>
@@ -212,7 +212,7 @@ const Index = () => {
           <h2 className="text-3xl font-bold mb-8">Ready to Take Control of Your Financial Future?</h2>
           <p className="text-xl mb-8 max-w-2xl mx-auto">Join thousands of users who have simplified their debt management with RoGo's secure platform.</p>
           <Button asChild className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-6 text-lg inline-flex items-center">
-            <NavLink to="/dashboard">
+            <NavLink to="/app/dashboard">
               Get Started Now
               <ArrowRight className="ml-2" />
             </NavLink>
