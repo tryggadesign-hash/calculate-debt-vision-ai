@@ -8,7 +8,7 @@ const initialMessages: Message[] = [
   {
     id: 1,
     type: 'assistant',
-    text: "Hello! I'm your RoGo AI assistant. I'm here to help you manage your debts and answer any questions you have about your financial situation.",
+    text: "Hello! I'm your AI assistant. I'm here to help you manage your debts and answer any questions you have about your financial situation.",
     timestamp: new Date()
   }
 ];

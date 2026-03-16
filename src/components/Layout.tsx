@@ -14,10 +14,7 @@ const Layout = () => {
       <header className="bg-white border-b border-gray-200 py-4 px-6">
         <div className="container mx-auto flex justify-between items-center">
           <NavLink to="/app" className="flex items-center space-x-2">
-            <div className="h-8 w-8 rounded-full bg-gradient-to-r from-rogo-blue to-rogo-indigo flex items-center justify-center">
-              <span className="text-white font-bold">R</span>
-            </div>
-            <span className="text-xl font-bold text-rogo-text-primary">RoGo</span>
+            <span className="text-xl font-bold text-rogo-text-primary">Calculate</span>
           </NavLink>
           
           <nav className="hidden md:flex items-center space-x-4">

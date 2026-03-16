@@ -1,68 +1,56 @@
-import React from 'react'
-
-function Footer 
-() {
+function Footer() {
   return (
- <footer className="bg-[#251127] text-white py-12">
- <div className="container mx-auto px-6">
-   <div className="grid md:grid-cols-4 gap-8">
-     <div>
-       <div className="flex items-center space-x-2 mb-4">
-         <div className="h-8 w-8 rounded-full bg-gradient-to-r from-[#5b0567] to-[#b57676] flex items-center justify-center">
-           <span className="text-white font-bold">R</span>
-         </div>
-         <span className="text-xl font-bold">RoGo</span>
-       </div>
-       <p className="text-gray-400">Helping you manage all your debts and collection demands in one secure place.</p>
-     </div>
-     
-     <div>
-       <h3 className="font-semibold mb-4">Features</h3>
-       <ul className="space-y-2 text-gray-400">
-         <li><a href="#" className="hover:text-white">Debt Overview</a></li>
-         <li><a href="#" className="hover:text-white">AI Assistant</a></li>
-         <li><a href="#" className="hover:text-white">Payment Options</a></li>
-         <li><a href="#" className="hover:text-white">Reminders</a></li>
-       </ul>
-     </div>
-     
-     <div>
-       <h3 className="font-semibold mb-4">Company</h3>
-       <ul className="space-y-2 text-gray-400">
-         <li><a href="#" className="hover:text-white">About Us</a></li>
-         <li><a href="#" className="hover:text-white">Contact</a></li>
-         <li><a href="#" className="hover:text-white">Careers</a></li>
-         <li><a href="#" className="hover:text-white">Privacy Policy</a></li>
-       </ul>
-     </div>
-     
-     <div>
-       <h3 className="font-semibold mb-4">Connect</h3>
-       <ul className="space-y-2 text-gray-400">
-         <li><a href="#" className="hover:text-white">Twitter</a></li>
-         <li><a href="#" className="hover:text-white">Facebook</a></li>
-         <li><a href="#" className="hover:text-white">LinkedIn</a></li>
-         <li><a href="#" className="hover:text-white">Instagram</a></li>
-       </ul>
-     </div>
-   </div>
-   
-   <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-     <p className="text-gray-400">&copy; 2025 RoGo. All rights reserved.</p>
-     <div className="flex space-x-4 mt-4 md:mt-0">
-       <a href="#" className="text-gray-400 hover:text-white">Terms</a>
-       <a href="#" className="text-gray-400 hover:text-white">Privacy</a>
-       <a href="#" className="text-gray-400 hover:text-white">Cookies</a>
-     </div>
-   </div>
- </div>
-</footer>
-  )
+    <footer className="border-t border-white/[0.06] bg-[#070A12] text-white py-12">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="grid md:grid-cols-4 gap-8">
+          <div>
+            <span className="text-lg font-semibold tracking-tight">Calculate</span>
+            <p className="text-sm text-slate-500 mt-3 leading-relaxed">
+              Samlar alla dina skulder och inkassokrav på ett säkert ställe.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-medium mb-4">Funktioner</h3>
+            <ul className="space-y-2.5 text-sm text-slate-500">
+              <li><a href="#" className="hover:text-slate-300 transition-colors duration-200 cursor-pointer">Skuldöversikt</a></li>
+              <li><a href="#" className="hover:text-slate-300 transition-colors duration-200 cursor-pointer">AI-assistent</a></li>
+              <li><a href="#" className="hover:text-slate-300 transition-colors duration-200 cursor-pointer">Betalningsalternativ</a></li>
+              <li><a href="#" className="hover:text-slate-300 transition-colors duration-200 cursor-pointer">Påminnelser</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-medium mb-4">Företag</h3>
+            <ul className="space-y-2.5 text-sm text-slate-500">
+              <li><a href="#" className="hover:text-slate-300 transition-colors duration-200 cursor-pointer">Om oss</a></li>
+              <li><a href="#" className="hover:text-slate-300 transition-colors duration-200 cursor-pointer">Kontakt</a></li>
+              <li><a href="#" className="hover:text-slate-300 transition-colors duration-200 cursor-pointer">Karriär</a></li>
+              <li><a href="#" className="hover:text-slate-300 transition-colors duration-200 cursor-pointer">Integritetspolicy</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-medium mb-4">Socialt</h3>
+            <ul className="space-y-2.5 text-sm text-slate-500">
+              <li><a href="#" className="hover:text-slate-300 transition-colors duration-200 cursor-pointer">Twitter</a></li>
+              <li><a href="#" className="hover:text-slate-300 transition-colors duration-200 cursor-pointer">LinkedIn</a></li>
+              <li><a href="#" className="hover:text-slate-300 transition-colors duration-200 cursor-pointer">Instagram</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-white/[0.06] mt-10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-slate-600">&copy; 2025 Calculate. Alla rättigheter förbehållna.</p>
+          <div className="flex gap-6 text-xs text-slate-600">
+            <a href="#" className="hover:text-slate-400 transition-colors duration-200 cursor-pointer">Villkor</a>
+            <a href="#" className="hover:text-slate-400 transition-colors duration-200 cursor-pointer">Integritet</a>
+            <a href="#" className="hover:text-slate-400 transition-colors duration-200 cursor-pointer">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
 }
 
-export default Footer
-
- 
- 
-
-
+export default Footer;
