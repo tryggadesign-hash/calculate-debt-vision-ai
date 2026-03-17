@@ -1,219 +1,262 @@
-import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { ArrowRight, CheckCircle, Lock, MessageCircle } from 'lucide-react';
+import {
+  ArrowRight,
+  Shield,
+  BarChart3,
+  Bell,
+  MessageSquare,
+  CreditCard,
+  CheckCircle2,
+  ChevronRight,
+  Star
+} from 'lucide-react';
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-[#0A0E1A] text-white">
+
+      {/* Navbar */}
+      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/[0.06] bg-[#0A0E1A]/80 backdrop-blur-xl">
+        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+          <span className="text-lg font-semibold tracking-tight">Calculate</span>
+          <div className="hidden md:flex items-center gap-8 text-sm text-slate-400">
+            <a href="#features" className="hover:text-white transition-colors duration-200 cursor-pointer">Funktioner</a>
+            <a href="#testimonials" className="hover:text-white transition-colors duration-200 cursor-pointer">Omdömen</a>
+          </div>
+          <Button asChild size="sm" className="bg-blue-500 hover:bg-blue-600 text-white text-sm px-5 cursor-pointer">
+            <NavLink to="/app/dashboard">Logga in</NavLink>
+          </Button>
+        </div>
+      </nav>
+
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-[#5b0567] to-[#b57676] text-white">
-        <div className="container mx-auto px-6 py-20 md:py-24">
-          <div className="flex flex-col md:flex-row items-center">
-            <div className="md:w-1/2 mb-12 md:mb-0">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">Få kontroll över dina skulder</h1>
-              <p className="text-xl mb-8">RoGo samlar alla dina skulder och inkassokrav på ett säkert ställe med AI-stöd.</p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button asChild className="bg-white text-purple-900 hover:bg-gray-100 px-8 py-6 text-lg">
-                  <NavLink to="/app/dashboard">Prova Demo</NavLink>
-                </Button>
-                <Button asChild variant="outline" className="border-white text-purple-900 hover:bg-purple-700 hover:text-white px-8 py-6 text-lg">
-                  <NavLink to="#">Läs mer</NavLink>
-                </Button>
-              </div>
-            </div>
-            <div className="md:w-1/2">
-              <div className="bg-white rounded-xl shadow-2xl overflow-hidden transform md:rotate-2 transition-all hover:rotate-0">
-                <img 
-                  src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&h=600&q=80" 
-                  alt="RoGo App Interface" 
-                  className="w-full h-auto"
-                />
-              </div>
-            </div>
+      <section className="pt-40 pb-24 px-6">
+        <div className="max-w-3xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium mb-8">
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+            AI-driven skuldhantering
+          </div>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-6">
+            Få kontroll över
+            <br />
+            <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+              dina skulder
+            </span>
+          </h1>
+          <p className="text-lg text-slate-400 max-w-xl mx-auto mb-10 leading-relaxed">
+            Calculate samlar alla dina skulder och inkassokrav på ett ställe, med AI-stöd som hjälper dig ta smarta beslut.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Button asChild size="lg" className="bg-blue-500 hover:bg-blue-600 text-white px-8 h-12 text-base cursor-pointer">
+              <NavLink to="/app/dashboard">
+                Kom igång gratis
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </NavLink>
+            </Button>
+            <Button asChild variant="ghost" size="lg" className="text-slate-400 hover:text-white hover:bg-white/5 h-12 text-base cursor-pointer">
+              <a href="#features">
+                Se funktioner
+                <ChevronRight className="ml-1 h-4 w-4" />
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Bar */}
+      <section className="border-y border-white/[0.06] bg-white/[0.02]">
+        <div className="max-w-4xl mx-auto px-6 py-12 grid grid-cols-3 gap-8 text-center">
+          <div>
+            <p className="text-2xl md:text-3xl font-bold text-white">10k+</p>
+            <p className="text-sm text-slate-500 mt-1">Användare</p>
+          </div>
+          <div>
+            <p className="text-2xl md:text-3xl font-bold text-white">50M kr</p>
+            <p className="text-sm text-slate-500 mt-1">Hanterade skulder</p>
+          </div>
+          <div>
+            <p className="text-2xl md:text-3xl font-bold text-white">98%</p>
+            <p className="text-sm text-slate-500 mt-1">Nöjda kunder</p>
           </div>
         </div>
       </section>
 
       {/* Problem Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center mb-12">Problem som RoGo löser</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card className="border-none shadow-lg hover:shadow-xl transition-shadow">
-              <CardContent className="pt-6">
-                <div className="mb-4 text-red-500">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
+      <section className="py-24 px-6">
+        <div className="max-w-5xl mx-auto">
+          <p className="text-sm font-medium text-blue-400 mb-3 text-center">Problemet</p>
+          <h2 className="text-3xl font-bold text-center mb-4">Skulder ska inte styra ditt liv</h2>
+          <p className="text-slate-400 text-center max-w-2xl mx-auto mb-16">
+            De flesta hanterar sina skulder med kalkylblad, påminnelselappar och stress. Det finns ett bättre sätt.
+          </p>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                title: "Splittrade fakturor",
+                desc: "Fakturor och inkassokrav sprids över brev, mail och appar utan samlad överblick.",
+              },
+              {
+                title: "Saknad översikt",
+                desc: "Utan en tydlig bild är det omöjligt att veta vad som är mest brådskande att betala.",
+              },
+              {
+                title: "Ekonomisk stress",
+                desc: "Osäkerhet kring skulder leder till ångest och sämre ekonomiska beslut.",
+              },
+            ].map((item, i) => (
+              <div
+                key={i}
+                className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-6 hover:border-white/[0.12] transition-colors duration-200"
+              >
+                <div className="w-10 h-10 rounded-lg bg-red-500/10 flex items-center justify-center mb-4">
+                  <div className="w-2 h-2 rounded-full bg-red-400" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Splittrade fakturor</h3>
-                <p className="text-gray-600">Sluta jonglera fakturor och inkassokrav från olika håll.</p>
-              </CardContent>
-            </Card>
-            <Card className="border-none shadow-lg hover:shadow-xl transition-shadow">
-              <CardContent className="pt-6">
-                <div className="mb-4 text-red-500">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-2">Saknad översikt</h3>
-                <p className="text-gray-600">Få en tydlig överblick över alla dina ekonomiska åtaganden på ett ställe.</p>
-              </CardContent>
-            </Card>
-            <Card className="border-none shadow-lg hover:shadow-xl transition-shadow">
-              <CardContent className="pt-6">
-                <div className="mb-4 text-red-500">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-2">Ekonomisk stress</h3>
-                <p className="text-gray-600">Minska ångest med påminnelser och tillgängliga betalalternativ.</p>
-              </CardContent>
-            </Card>
+                <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
+                <p className="text-sm text-slate-400 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="py-16">
-        <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center mb-12">Kärnfunktioner</h2>
-          <div className="grid md:grid-cols-2 gap-12">
-            <div className="flex items-start">
-              <div className="mr-4 text-blue-500">
-                <Lock className="h-8 w-8" />
+      <section id="features" className="py-24 px-6 bg-white/[0.02] border-y border-white/[0.06]">
+        <div className="max-w-5xl mx-auto">
+          <p className="text-sm font-medium text-blue-400 mb-3 text-center">Funktioner</p>
+          <h2 className="text-3xl font-bold text-center mb-4">Allt du behöver, inget du inte behöver</h2>
+          <p className="text-slate-400 text-center max-w-2xl mx-auto mb-16">
+            Enkla verktyg som ger dig full kontroll. Säkert, smart och byggt för verkliga situationer.
+          </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                icon: Shield,
+                title: "BankID-inloggning",
+                desc: "Säker autentisering med BankID. Dina data är skyddade.",
+                color: "text-emerald-400",
+                bg: "bg-emerald-500/10",
+              },
+              {
+                icon: BarChart3,
+                title: "Skuldöversikt",
+                desc: "Se alla skulder i en tydlig dashboard med status och förfallodatum.",
+                color: "text-blue-400",
+                bg: "bg-blue-500/10",
+              },
+              {
+                icon: Bell,
+                title: "Smarta påminnelser",
+                desc: "Automatiska notiser före förfallodatum så du aldrig missar en betalning.",
+                color: "text-amber-400",
+                bg: "bg-amber-500/10",
+              },
+              {
+                icon: MessageSquare,
+                title: "AI-assistent",
+                desc: "Ställ frågor om dina skulder och få personlig vägledning direkt.",
+                color: "text-purple-400",
+                bg: "bg-purple-500/10",
+              },
+              {
+                icon: CreditCard,
+                title: "Betalningsalternativ",
+                desc: "Begär uppskov, delbetalningar eller hitta rätt hjälp.",
+                color: "text-cyan-400",
+                bg: "bg-cyan-500/10",
+              },
+              {
+                icon: CheckCircle2,
+                title: "Statusöversikt",
+                desc: "Följ varje skuld med visuella indikatorer: betald, pågående eller förfallen.",
+                color: "text-rose-400",
+                bg: "bg-rose-500/10",
+              },
+            ].map((feature, i) => (
+              <div
+                key={i}
+                className="group rounded-xl border border-white/[0.06] bg-[#0A0E1A] p-6 hover:border-white/[0.12] transition-colors duration-200 cursor-default"
+              >
+                <div className={`w-10 h-10 rounded-lg ${feature.bg} flex items-center justify-center mb-4`}>
+                  <feature.icon className={`h-5 w-5 ${feature.color}`} />
+                </div>
+                <h3 className="text-base font-semibold mb-2">{feature.title}</h3>
+                <p className="text-sm text-slate-400 leading-relaxed">{feature.desc}</p>
               </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Säker inloggning med BankID</h3>
-                <p className="text-gray-600">Få tillgång till din ekonomiska information säkert med BankID.</p>
-              </div>
-            </div>
-
-            <div className="flex items-start">
-              <div className="mr-4 text-blue-500">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Fullständig skuldöversikt</h3>
-                <p className="text-gray-600">Se alla dina skulder och inkassokrav i en organiserad dashboard.</p>
-              </div>
-            </div>
-
-            <div className="flex items-start">
-              <div className="mr-4 text-blue-500">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Påminnelser i tid</h3>
-                <p className="text-gray-600">Få notiser före förfallodatum för att undvika avgifter och anmärkningar.</p>
-              </div>
-            </div>
-
-            <div className="flex items-start">
-              <div className="mr-4 text-blue-500">
-                <MessageCircle className="h-8 w-8" />
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">AI-stödd assistent</h3>
-                <p className="text-gray-600">Få svar på dina skuldfrågor och personlig vägledning.</p>
-              </div>
-            </div>
-
-            <div className="flex items-start">
-              <div className="mr-4 text-blue-500">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Betalningsalternativ</h3>
-                <p className="text-gray-600">Begär uppskov, delbetalningar eller juridisk rådgivning.</p>
-              </div>
-            </div>
-
-            <div className="flex items-start">
-              <div className="mr-4 text-blue-500">
-                <CheckCircle className="h-8 w-8" />
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Tydlig statusöversikt</h3>
-                <p className="text-gray-600">Följ dina skulder enkelt med visuella indikatorer och statusuppdateringar.</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonial Section */}
-      <section className="py-16 bg-[#ffeffe]">
-        <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center mb-12">Vad säger användarna?</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card className="border-none shadow-lg">
-              <CardContent className="pt-6">
-                <p className="italic text-gray-600 mb-4">"RoGo har gett mig sinnesro. Jag missar inte längre några betalningar och har koll på min ekonomi."</p>
-                <div className="flex items-center">
-                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold mr-3">S</div>
+      {/* Testimonials Section */}
+      <section id="testimonials" className="py-24 px-6">
+        <div className="max-w-5xl mx-auto">
+          <p className="text-sm font-medium text-blue-400 mb-3 text-center">Omdömen</p>
+          <h2 className="text-3xl font-bold text-center mb-16">Vad våra användare säger</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                quote: "Calculate har gett mig sinnesro. Jag missar inte längre några betalningar och har koll på min ekonomi.",
+                name: "Sarah J.",
+                role: "Privatperson",
+              },
+              {
+                quote: "AI-assistenten hjälpte mig förstå mitt inkassokrav och förhandla en realistisk betalningsplan.",
+                name: "Marcus T.",
+                role: "Egenföretagare",
+              },
+              {
+                quote: "Innan Calculate var jag överväldigad av alla fakturor. Nu är allt organiserat på ett ställe.",
+                name: "Anna L.",
+                role: "Student",
+              },
+            ].map((t, i) => (
+              <div
+                key={i}
+                className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-6"
+              >
+                <div className="flex gap-1 mb-4">
+                  {[...Array(5)].map((_, j) => (
+                    <Star key={j} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+                <p className="text-sm text-slate-300 leading-relaxed mb-6">"{t.quote}"</p>
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 text-sm font-semibold">
+                    {t.name[0]}
+                  </div>
                   <div>
-                    <p className="font-medium">Sarah J.</p>
-                    <p className="text-sm text-gray-500">RoGo-användare</p>
+                    <p className="text-sm font-medium">{t.name}</p>
+                    <p className="text-xs text-slate-500">{t.role}</p>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-none shadow-lg">
-              <CardContent className="pt-6">
-                <p className="italic text-gray-600 mb-4">"AI-assistenten hjälpte mig förstå mitt inkassokrav och förhandla en realistisk betalningsplan."</p>
-                <div className="flex items-center">
-                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold mr-3">M</div>
-                  <div>
-                    <p className="font-medium">Marcus T.</p>
-                    <p className="text-sm text-gray-500">RoGo-användare</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-none shadow-lg">
-              <CardContent className="pt-6">
-                <p className="italic text-gray-600 mb-4">"Innan RoGo var jag överväldigad av alla fakturor. Nu är allt organiserat på ett ställe."</p>
-                <div className="flex items-center">
-                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold mr-3">A</div>
-                  <div>
-                    <p className="font-medium">Anna L.</p>
-                    <p className="text-sm text-gray-500">RoGo-användare</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-[#5b0567] to-[#b57676] text-white">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-3xl font-bold mb-8">Redo att ta kontroll över din ekonomiska framtid?</h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto">Gå med i tusentals användare som förenklat sin skuldförvaltning med RoGos säkra plattform.</p>
-          <Button asChild className="bg-white text-purple-900 hover:bg-gray-100 px-8 py-6 text-lg inline-flex items-center">
-            <NavLink to="/app/dashboard">
-              Kom igång nu
-              <ArrowRight className="ml-2" />
-            </NavLink>
-          </Button>
+      <section className="py-24 px-6">
+        <div className="max-w-2xl mx-auto text-center">
+          <div className="rounded-2xl border border-white/[0.06] bg-gradient-to-b from-blue-500/[0.08] to-transparent p-12 md:p-16">
+            <h2 className="text-3xl font-bold mb-4">Redo att ta kontroll?</h2>
+            <p className="text-slate-400 mb-8 max-w-md mx-auto">
+              Gå med tusentals användare som redan förändrat sin ekonomiska vardag med Calculate.
+            </p>
+            <Button asChild size="lg" className="bg-blue-500 hover:bg-blue-600 text-white px-8 h-12 text-base cursor-pointer">
+              <NavLink to="/app/dashboard">
+                Kom igång gratis
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </NavLink>
+            </Button>
+            <p className="text-xs text-slate-500 mt-4">Ingen kreditkort krävs. Gratis att börja.</p>
+          </div>
         </div>
       </section>
-      <Footer/>
+
+      <Footer />
     </div>
   );
 };
